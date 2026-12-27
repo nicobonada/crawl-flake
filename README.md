@@ -34,4 +34,4 @@ the version string is the locked upstream rev from `flake.lock`.
 - Builds go through ccache when a writable cache dir is available
   (`/var/cache/ccache` bind-mounted into the sandbox, else
   `~/.cache/ccache`); otherwise they compile without it.
-- `x86_64-linux` only.
+- Linux on `x86_64` and `aarch64`.

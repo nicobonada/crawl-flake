@@ -19,7 +19,10 @@
       crawl,
     }:
     let
-      systems = [ "x86_64-linux" ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
       # Named apart from the packages below: a local `crawl` binding
       # would shadow this input (recursive let) and recurse.
