@@ -2,7 +2,9 @@
 
 Builds [Dungeon Crawl Stone Soup](https://crawl.develz.org/) from upstream
 trunk (`crawl/crawl` `master`) with Nix. The source is a pinned flake
-input (`inputs.crawl`), not vendored here.
+input (`inputs.crawl`), not vendored here. `nix/package.nix` is
+adapted from nixpkgs' `crawl` package (`pkgs/by-name/cr/crawl`):
+same patches and build, for trunk instead of a pinned release.
 
 ## Build and run
 
