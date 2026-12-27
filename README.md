@@ -3,8 +3,6 @@
 Builds [Dungeon Crawl Stone Soup](https://crawl.develz.org/) from upstream
 trunk (`crawl/crawl` `master`) with Nix. The source is a pinned flake
 input (`inputs.crawl`), not vendored here.
-`nix/package.nix` is adapted from the personal fork
-(`nicobonada/crawl`, branch `nix-flake`).
 
 ## Build and run
 
@@ -36,4 +34,4 @@ the version string is the locked upstream rev from `flake.lock`.
 - Builds go through ccache when a writable cache dir is available
   (`/var/cache/ccache` bind-mounted into the sandbox, else
   `~/.cache/ccache`); otherwise they compile without it.
-- `x86_64-linux` only, matching the fork flake this is based on.
+- `x86_64-linux` only.
