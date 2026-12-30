@@ -19,6 +19,10 @@ Outputs: `.#crawl`, `.#crawl-tiles` (also `.#default`).
 
 ## Update upstream
 
+A GitHub Actions job (`.github/workflows/update-flake-lock.yml`) runs
+`nix flake update` daily and pushes `flake.lock` straight to `main`.
+To update by hand instead:
+
 ```sh
 nix flake update crawl
 nix build
@@ -26,7 +30,8 @@ nix build
 
 Bump `base` in `flake.nix` when the latest
 `git describe --abbrev=0` tag on upstream `master` moves; the rest of
-the version string is the locked upstream rev from `flake.lock`.
+the version string is the locked upstream rev from `flake.lock`. The
+job does not bump `base` — that part stays manual.
 
 ## Notes
 

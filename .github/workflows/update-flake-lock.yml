@@ -1,0 +1,55 @@
+name: update-flake-lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Midnight America/Argentina/Buenos_Aires (03:00 UTC).
+    - cron: "0 0 * * *"
+      timezone: "America/Argentina/Buenos_Aires"
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          # User token, not GITHUB_TOKEN, so the push to main below
+          # triggers workflows and is not rejected as a bot push.
+          # LOCK_UPDATE_TOKEN is a fine-grained token with contents
+          # write on this repo (also used on nix-config and homelab).
+          token: ${{ secrets.LOCK_UPDATE_TOKEN }}
+      - name: Check update token
+        env:
+          LOCK_UPDATE_TOKEN: ${{ secrets.LOCK_UPDATE_TOKEN }}
+        run: |
+          if [ -z "$LOCK_UPDATE_TOKEN" ]; then
+            echo "::error::LOCK_UPDATE_TOKEN secret is not set on this repo"
+            exit 1
+          fi
+      - uses: DeterminateSystems/determinate-nix-action@v3
+      - name: Update flake inputs
+        run: nix flake update
+      - name: Commit and push to main
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- flake.lock && [ -z "$(git status --porcelain -- flake.lock)" ]; then
+            echo "flake.lock unchanged; nothing to push"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.lock
+          # Bumping the crawl version `base` in flake.nix stays manual:
+          # it must match upstream's latest git-describe tag, which a
+          # lock-only update cannot know.
+          git commit -m "build(flake): update flake.lock" \
+            -m "Automated \`nix flake update\` of every flake input."
+          git push origin HEAD:refs/heads/main
