@@ -3,11 +3,11 @@
     "crawl": {
       "flake": false,
       "locked": {
-        "lastModified": 1798577328,
-        "narHash": "sha256-8cNpWsH3nvcZX/4IGWLN7VxTv19BAHcFAJaPAByv5V8=",
+        "lastModified": 1798758587,
+        "narHash": "sha256-wNgg9zh67697sPmE8i/eIm40uPkfBRtyFbcpS2X/Hso=",
         "owner": "crawl",
         "repo": "crawl",
-        "rev": "ffa683e41b31a200328a4102789a6a99d3475f15",
+        "rev": "03e6fe778a119522daa8e0dcd29fe36b55a97513",
         "type": "github"
       },
       "original": {
